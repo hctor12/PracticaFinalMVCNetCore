@@ -1,0 +1,18 @@
+﻿@model List<Empleado>
+
+@if(Model != null)
+{
+<table class="table table-bordered">
+    <tbody>
+            @foreach(Empleado emp in Model)
+            {
+                <tr>
+                    <td>@emp.APELLIDO
+                        <a asp-controller="Plantilla" asp-action="Details" asp-route-id="@emp.EMPLEADO_NO" class="btn btn-dark">Details</a>
+                        <a asp-controller="Plantilla" asp-action="Update" asp-route-id="@emp.EMPLEADO_NO" class="btn btn-primary">Update</a>
+                        <a asp-controller="Plantilla" asp-action="Delete" asp-route-id="@emp.EMPLEADO_NO" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+    </table>
+}

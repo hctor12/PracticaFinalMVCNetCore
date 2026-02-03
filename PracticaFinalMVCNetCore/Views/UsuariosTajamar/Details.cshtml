@@ -1,0 +1,90 @@
+@model UsuarioDetalle
+
+<h1 style="color:blue">Detalles del Alumno</h1>
+
+@if (Model != null)
+{
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.IMAGEN))
+                    {
+                        <img src="@Model.IMAGEN" alt="Foto de @Model.NOMBRE" class="img-fluid rounded" style="max-width: 300px;" />
+                    }
+                    else
+                    {
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" style="height: 300px;">
+                            <i class="bi bi-person-circle" style="font-size: 5rem;"></i>
+                        </div>
+                    }
+                </div>
+                <div class="col-md-8">
+                    <h3 class="text-primary">@Model.NOMBRE @Model.APELLIDOS</h3>
+                    <hr />
+                    
+                    <div class="mb-3">
+                        <label class="fw-bold">Email:</label>
+                        <p>@Model.EMAIL</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="fw-bold">Curso:</label>
+                        <p class="text-success">@Model.NOMBRE_CURSO</p>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.NOMBRE_ACTIVIDAD))
+                    {
+                        <hr />
+                        <h4 class="text-info">Actividad Inscrita</h4>
+                        
+                        <div class="mb-2">
+                            <label class="fw-bold">Nombre de la Actividad:</label>
+                            <p>@Model.NOMBRE_ACTIVIDAD</p>
+                        </div>
+
+                        @if (Model.FECHA_EVENTO.HasValue)
+                        {
+                            <div class="mb-2">
+                                <label class="fw-bold">Fecha del Evento:</label>
+                                <p>@Model.FECHA_EVENTO.Value.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
+                        }
+
+                        <div class="mb-2">
+                            <label class="fw-bold">¿Quiere ser Capitán?:</label>
+                            @if (Model.QUIERE_SER_CAPITAN)
+                            {
+                                <p class="text-success fw-bold">Sí</p>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No</p>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <hr />
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Este alumno no está inscrito en ninguna actividad actualmente.
+                        </div>
+                    }
+                </div>
+            </div>
+            <hr />
+            <div class="text-center">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver al listado
+                </a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        No se encontró el alumno solicitado.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+}

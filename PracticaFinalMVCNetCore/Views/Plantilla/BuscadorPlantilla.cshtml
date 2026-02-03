@@ -1,0 +1,63 @@
+﻿@model ResumenPlantilla
+
+@{
+	List<string> funciones = ViewData["FUNCIONES"] as List<string>;
+}
+
+<h1>Buscador Plantilla</h1>
+
+<form method="post">
+	<label>Función:</label>
+	<select name="funcion" class="form-control">
+		@foreach (string funcion in funciones)
+		{
+			<option value="@funcion">@funcion</option>
+		}
+	</select>
+	<br />
+	<button class="btn btn-info">
+		Buscar empleados
+	</button>
+</form>
+
+@if (Model != null){
+	<hr />
+	<ul class="list-group">
+		<li class="list-group-item">
+			Máximo Salario: @Model.MaximoSalario
+		</li>
+		<li class="list-group-item">
+			Suma salarial: @Model.SumaSalarial
+		</li>
+		<li class="list-group-item">
+			Media salarial: @Model.MediaSalarial
+		</li>
+	</ul>
+	<br />
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>HOSPITAL_COD</th>
+				<th>SALA_COD</th>
+				<th>EMPLEADO_NO</th>
+				<th>APELLIDO</th>
+				<th>FUNCION</th>
+				<th>T</th>
+				<th>SALARIO</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (Empleado empleado in Model.Empleados){
+				<tr>
+					<td>@empleado.HOSPITAL_COD</td>
+					<td>@empleado.SALA_COD</td>
+					<td>@empleado.EMPLEADO_NO</td>
+					<td>@empleado.APELLIDO</td>
+					<td>@empleado.FUNCION</td>
+					<td>@empleado.T</td>
+					<td>@empleado.SALARIO</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}

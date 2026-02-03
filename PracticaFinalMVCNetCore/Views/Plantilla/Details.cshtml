@@ -1,0 +1,17 @@
+﻿@model Empleado
+
+<h1 style="color:blue">Details Empleado</h1>
+<a asp-controller="Plantilla" asp-action="Index">Back to Empleados</a>
+@if(Model != null){
+
+<ul class="list-group">
+    <li class="list-group-item">@Model.HOSPITAL_COD</li>
+    <li class="list-group-item">@Model.SALA_COD</li>
+    <li class="list-group-item">@Model.EMPLEADO_NO</li>
+    <li class="list-group-item">@Model.APELLIDO</li>
+    <li class="list-group-item">@Model.FUNCION</li>
+    <li class="list-group-item">@Model.T</li>
+    <li class="list-group-item">@Model.SALARIO</li>
+</ul>
+}
+
